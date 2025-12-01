@@ -4,23 +4,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOM</title>
+    <style>
+        
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        form{
+            background: #fff;
+            width: 350px;
+            margin: 60px auto;
+            padding: 25px 30px;
+            border-radius: 8px;
+        }
+        h2{
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label{
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #444;
+        }
+
+        input[type="text"]{
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px ;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input[type="text"]:focus{
+            border-color: #007bff;
+        }
+
+        button{
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        button:hover{
+            background: #0056b3;
+        }
+        button[type="submit"]{
+            background: #1d7e33;
+        }
+
+        p{
+            font-size: 13px;
+            color: #555;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        em{
+            color: #333;
+        }
+
+    </style>
 </head>
 <body>
     <!-- <h1 id="title">Javascript</h1> -->
     <!-- <p class="intro">This is the DOM</p> -->
 
-    <p>Paragraph 1</p>
+    <!-- <p>Paragraph 1</p>
     <p>Paragraph 2</p>
     <div>
         <p>Paragraph</p>
-    </div>
+    </div> -->
 
     <!-- <div class="box">Box 1</div>
     <div class="box">Box 2</div>
     <div class="box special">Box 3</div> -->
 
 
-    <div class="container">
+    <!-- <div class="container">
         <p class="intro">Introduction</p>
         <p>Normal paragraph</p>
         <ul>
@@ -28,8 +102,28 @@
             <li class="item active">Item 2</li>
             <li class="item">Item 3</li>
         </ul>
-    </div>
+    </div> -->
 
+<!-- <ul id="list">
+    <li id="item2">Item 2</li>
+    <li id="item3">Item 3</li>
+</ul> -->
+
+<form>
+
+  <h2>Event Demonstration</h2>
+  <label for="input-field">Type Here:</label>
+  <input type="text" id="input" name="input-field" placeholder="Try key and focus events">
+  <br><br>
+    
+  <button id="btn">Click Me!</button>
+  <br><br>
+
+  <button type="submit">Submit Form</button>
+
+  <p><em>Check the console in browser's Developer Tools to see the events fire.</em></p>
+
+</form>
 
 
 
