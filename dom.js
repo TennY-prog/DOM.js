@@ -76,13 +76,48 @@ const input = document.getElementById('input');
 const btn = document.getElementById('btn');
 
 btn.addEventListener('click', (e) => console.log('click'));
-btn.addEventListener('dblclick', (e) => console.log('double click'));
-btn.addEventListener('mousedown', (e) => console.log('mouse button down'));
-btn.addEventListener('mouseup', (e) => console.log('mouse buton up'));
-btn.addEventListener('mouseenter', (e) => console.log('mouse enter'));
-btn.addEventListener('mouseleave', (e) => console.log('mouse leave'));
-btn.addEventListener('mouseover', (e) => console.log('mouse over'));
-btn.addEventListener('mouseout', (e) => console.log('mouse out'));
-btn.addEventListener('mousemove', (e) => console.log('mouse move'));
+// btn.addEventListener('dblclick', (e) => console.log('double click'));
+// btn.addEventListener('mousedown', (e) => console.log('mouse button down'));
+// btn.addEventListener('mouseup', (e) => console.log('mouse buton up'));
+// btn.addEventListener('mouseenter', (e) => console.log('mouse enter'));
+// btn.addEventListener('mouseleave', (e) => console.log('mouse leave'));
+// btn.addEventListener('mouseover', (e) => console.log('mouse over'));
+// btn.addEventListener('mouseout', (e) => console.log('mouse out'));
+// btn.addEventListener('mousemove', (e) => console.log('mouse move'));
+
+const form = document.querySelector('form');
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    console.log("Form submitted");
+});
+
+const box = document.getElementById("colorBox");
+box.addEventListener("mouseover", function(event){
+    // Log event properties.
+    // console.log("Event type: ", event.type);
+    // console.log("event.target: ", event.target);
+    // The element the listener was attached to (in this case, the box element)
+    // console.log("event.currentTarget: ", event.currentTarget);
+
+    // *Coordinates of the mouse pointer relative to the browser's viewport (the visible part of the window).
+    console.log("clientX, clientY: ", event.clientX, event.clientY);
+
+    // *Coordinates of the mouse pointer relative to the document/page(includes scrolling).
+    console.log("pageX, pageY: ", event.pageX, event.pageY);
+
+    // *Coordinates of the mouse pointer relative to padding edge of the box element itself. This is crucial for the color calculation.
+    console.log("offsetX, offsetY: ", event.offsetX, event.offsetY);
+
+    // *Coordinates of the mouse pointer relative to the physical screen of the users monitor.
+    console.log("screenX, screenY: ", event.screenX, event.screenY);
+
+
+    // *** Changes background color using mouse position
+    const red = event.offsetX;
+    const green = event.offsetY;
+    const blue = (event.offsetX + event.offsetY) % 255;
+
+    box.style.backgroundColor = `rgb(${red}, ${green}, ${blue} )`;
+});
 
 
